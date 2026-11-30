@@ -122,19 +122,6 @@ npm test
 npm run build
 ```
 
-## Deploy na Vercel
-
-1. Crie um PostgreSQL hospedado e execute nele o conteudo de `schema.sql`.
-2. Importe este repositorio na Vercel, mantendo a raiz do projeto como diretorio raiz. O build do Vite publica o frontend em `dist/`; a funcao Express em `api/[...path].js` atende as rotas da API.
-3. Configure estas variaveis de ambiente na Vercel:
-   - `DATABASE_URL`: URL de conexao do PostgreSQL hospedado.
-   - `GATEWAY_API_KEY`: chave de staging do Juntos Se Faz, sem o prefixo `Bearer`.
-   - `GATEWAY_API_URL`: `https://www.juntosefaz.com.br/gateway/api/v1` (opcional; esse e o valor padrao).
-   - `FRONTEND_ORIGIN`: origem do projeto, por exemplo `https://seu-projeto.vercel.app`.
-4. Faca o deploy. O frontend e a API usam o mesmo dominio; nao configure URL de API no frontend.
-
-Nao envie o arquivo `.env` nem credenciais para o repositorio. Configure as variaveis nos ambientes necessarios da Vercel e confira os logs da funcao se a API nao conectar ao banco ou ao gateway.
-
 ## Uso de inteligencia artificial
 
 Ferramentas de inteligencia artificial foram utilizadas como apoio no planejamento, implementacao, revisao e documentacao do projeto. O codigo e a integracao foram ajustados e validados durante o desenvolvimento; as credenciais de integracao sao configuradas localmente e nao fazem parte deste repositorio.
