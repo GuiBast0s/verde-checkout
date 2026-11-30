@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS pagamentos (
+  id SERIAL PRIMARY KEY,
+  gateway_id VARCHAR(128) NOT NULL,
+  amount NUMERIC(10, 2) NOT NULL CHECK (amount > 0),
+  currency VARCHAR(8) NOT NULL,
+  method VARCHAR(16) NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  pix_code TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE pagamentos
+  ADD COLUMN IF NOT EXISTS pix_code TEXT;
