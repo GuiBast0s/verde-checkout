@@ -125,7 +125,7 @@ npm run build
 ## Deploy na Vercel
 
 1. Crie um PostgreSQL hospedado e execute nele o conteudo de `schema.sql`.
-2. Importe este repositorio na Vercel, mantendo a raiz do projeto como diretorio raiz. O build do Vite publica o frontend em `public/`; a Vercel serve esses arquivos e executa a API Express como funcao.
+2. Importe este repositorio na Vercel, mantendo a raiz do projeto como diretorio raiz. O build do Vite publica o frontend em `dist/`; a funcao Express em `api/[...path].js` atende as rotas da API.
 3. Configure estas variaveis de ambiente na Vercel:
    - `DATABASE_URL`: URL de conexao do PostgreSQL hospedado.
    - `GATEWAY_API_KEY`: chave de staging do Juntos Se Faz, sem o prefixo `Bearer`.
