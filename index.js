@@ -128,14 +128,18 @@ app.use((error, _req, res, _next) => {
   return res.status(500).json({ message: 'Ocorreu um erro interno.' });
 });
 
-const port = process.env.PORT || 3001;
-pool.query('SELECT 1')
-  .then(() => {
-    app.listen(port, () => {
-      console.log(`Servidor rodando na porta ${port}`);
+if (require.main === module) {
+  const port = process.env.PORT || 3001;
+  pool.query('SELECT 1')
+    .then(() => {
+      app.listen(port, () => {
+        console.log(`Servidor rodando na porta ${port}`);
+      });
+    })
+    .catch((error) => {
+      console.error('Nao foi possivel conectar ao PostgreSQL:', error.message);
+      process.exitCode = 1;
     });
-  })
-  .catch((error) => {
-    console.error('Nao foi possivel conectar ao PostgreSQL:', error.message);
-    process.exitCode = 1;
-  });
+}
+
+module.exports = app;

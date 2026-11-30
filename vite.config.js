@@ -14,7 +14,7 @@ module.exports = defineConfig({
     },
   },
   build: {
-    outDir: '../dist',
+    outDir: '../public',
     emptyOutDir: true,
   },
 });
